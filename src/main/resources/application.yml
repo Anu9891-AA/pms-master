@@ -1,0 +1,30 @@
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: update
+  datasource:
+    # Use MySQL when RDS env vars are provided; fall back to H2 (e.g. Lambda, local dev)
+    url: ${RDS_URL:jdbc:h2:mem:pmsdb;DB_CLOSE_DELAY=-1;MODE=MySQL}
+    username: ${RDS_USERNAME:sa}
+    password: ${RDS_PASSWORD:}
+    driver-class-name: ${DB_DRIVER:org.h2.Driver}
+  h2:
+    console:
+      enabled: false
+server:
+   port: 5000
+logging:
+  level:
+#    org.hibernate.SQL: DEBUG
+#    org.hibernate.type.descriptor.sql: DEBUG
+    web: info
+jwtsecret: authExample
+
+aws:
+  region: ${AWS_REGION:us-east-2}
+  accessKeyId: ${AWS_ACCESS_KEY_ID:}
+  secretAccessKey: ${AWS_SECRET_ACCESS_KEY:}
+  dynamodb:
+    # Override for local development with DynamoDB Local or LocalStack:
+    #   export DYNAMODB_ENDPOINT=http://localhost:8000
+    endpoint: ${DYNAMODB_ENDPOINT:}
